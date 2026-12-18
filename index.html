@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>제주제일고 총동문회 · 一脈 네트워크 조직도 (2026 스냅샷)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Pretendard & Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              navy: '#0B192C',
+              deep: '#07111F',
+              gold: '#D4AF37',
+              goldLight: '#F3D878',
+              emerald: '#10B981',
+              teal: '#0D9488',
+            }
+          },
+          boxShadow: {
+            'glass': '0 10px 30px -10px rgba(11, 25, 44, 0.08)',
+            'glass-dark': '0 14px 36px -12px rgba(0, 0, 0, 0.55)',
+            'glow-gold': '0 0 24px rgba(212, 175, 55, 0.25)',
+            'glow-emerald': '0 0 20px rgba(16, 185, 129, 0.2)',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'fade-in': 'fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 커스텀 스크롤바 및 미세 배경 패턴 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+
+    .archive-grid-bg {
+      background-size: 28px 28px;
+      background-image: 
+        radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.06) 1px, transparent 0);
+    }
+    .dark .archive-grid-bg {
+      background-image: 
+        radial-gradient(circle at 1px 1px, rgba(226, 232, 240, 0.06) 1px, transparent 0);
+    }
+
+    /* 트리 연결선 애니메이션 */
+    .branch-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .branch-collapse.open {
+      grid-template-rows: 1fr;
+    }
+    .branch-inner {
+      overflow: hidden;
+    }
+
+    /* SVG 네트워크 노드/선 트랜지션 */
+    .net-node {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, opacity 0.25s ease;
+      cursor: pointer;
+    }
+    .net-node:hover {
+      filter: brightness(1.06);
+    }
+    .net-line {
+      transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease, stroke 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F7F8FA] text-slate-900 dark:bg-[#070E1A] dark:text-slate-100 archive-grid-bg transition-colors duration-300 selection:bg-amber-400/30 selection:text-amber-900 dark:selection:text-amber-200">
+
+  <!-- 최상단 내비게이션 & 브랜드 헤더 -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-[#0B1424]/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- 좌측 타이틀 -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0B192C] via-[#13294B] to-[#0D9488] dark:from-amber-400 dark:via-amber-500 dark:to-emerald-500 p-[1px] shadow-sm shrink-0">
+          <div class="w-full h-full rounded-[11px] bg-white dark:bg-[#0B1424] flex items-center justify-center">
+            <span class="font-extrabold text-sm tracking-tight bg-gradient-to-br from-[#0B192C] to-[#0D9488] dark:from-amber-300 dark:to-emerald-400 bg-clip-text text-transparent">一脈</span>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate text-slate-900 dark:text-white">
+              제주제일고 총동문회 네트워크 조직도
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+              2026 스냅샷
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+            제45회 일고인 축제의 날 책자 기준 · 32대 총동문회 본부 + 44개 수록 항목
+          </p>
+        </div>
+      </div>
+
+      <!-- 우측 컨트롤 액션 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- 뷰 전환 세그먼트 (데스크톱/태블릿) -->
+        <div class="hidden sm:flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800">
+          <button id="btnViewTree" onclick="switchView('tree')" class="view-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-[#132238] text-[#0B192C] dark:text-amber-300 shadow-sm">
+            <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
+            <span>나무가지형</span>
+          </button>
+          <button id="btnViewNetwork" onclick="switchView('network')" class="view-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>그물망형</span>
+          </button>
+        </div>
+
+        <!-- 아카이브 안내 모달/토글 버튼 -->
+        <button onclick="openInfoDrawer()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-amber-500/50 transition cursor-pointer">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+          <span>데이터 보안·기준</span>
+        </button>
+
+        <!-- 다크/라이트 모드 토글 -->
+        <button id="themeToggle" onclick="toggleTheme()" aria-label="테마 전환" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer shadow-2xs">
+          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 상단 요약 배지 & 스냅샷 안내 바 -->
+    <section class="rounded-2xl bg-white/90 dark:bg-[#0D1829]/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 p-4 sm:p-5 shadow-glass dark:shadow-glass-dark">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#0B192C] text-amber-300 dark:bg-amber-400/15 dark:text-amber-300 border border-amber-400/30">
+              <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+              32대 총동문회 본부 + 44개 수록 항목(제45회 책자 기준 · 2026 스냅샷)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              개인 연락처·세부 명부는 비공개 마스터 분리
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            총동문회 32대 임원진을 중심으로 <strong class="text-slate-900 dark:text-white font-semibold">6대 연결 가지(44개 항목)</strong>가 뻗어 나가는 전체 네트워크 맵입니다. 항목을 클릭하면 성격(공식 활동 조직 / 직능·재직 명부 / 모교 협력)과 소식지·공지사항 허브·《우리들의 一脈》 연계 힌트를 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 핵심 숫자 3카드 -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-center">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">총동문회 본부</div>
+            <div class="text-base sm:text-lg font-extrabold font-mono text-[#0B192C] dark:text-amber-300 mt-0.5">32대</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-center">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">책자 수록 항목</div>
+            <div class="text-base sm:text-lg font-extrabold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">44개</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-center">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">연결 대분류</div>
+            <div class="text-base sm:text-lg font-extrabold font-mono text-slate-800 dark:text-slate-200 mt-0.5">6개축</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 모바일 뷰 전환 버튼 -->
+      <div class="flex sm:hidden items-center gap-2 mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800">
+        <button id="btnViewTreeMobile" onclick="switchView('tree')" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold transition bg-[#0B192C] text-amber-300 dark:bg-amber-400 dark:text-slate-950">
+          <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
+          <span>나무가지형</span>
+        </button>
+        <button id="btnViewNetworkMobile" onclick="switchView('network')" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span>그물망형</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 필터 & 검색 & 트리 제어 툴바 -->
+    <section class="rounded-2xl bg-white/90 dark:bg-[#0D1829]/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 p-4 shadow-glass dark:shadow-glass-dark space-y-3.5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- 검색창 -->
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="모임명, 임원 이름·기수, 분과 검색 (예: 용맥회, 도청, 강희석, 총무)..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- 트리 일괄 펼치기/접기 & 필터 초기화 -->
+        <div id="treeControls" class="flex flex-wrap items-center gap-2">
+          <button onclick="setAllBranches(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+            <i data-lucide="chevrons-down" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+            <span>전체 가지 펼치기</span>
+          </button>
+          <button onclick="setAllBranches(false)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+            <i data-lucide="chevrons-up" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
+            <span>전체 가지 접기</span>
+          </button>
+          <button id="resetFilterBtn" onclick="resetFilters()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/15 transition cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>필터 초기화</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 카테고리 필터 칩 -->
+      <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <!-- JS로 렌더링 -->
+      </div>
+
+      <!-- 성격 구분 범례 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/70 text-[11px] text-slate-500 dark:text-slate-400">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-semibold text-slate-600 dark:text-slate-300">항목 성격 태그:</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            공식 활동 조직
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            직능·재직 명부
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            모교 협력 조직
+          </span>
+        </div>
+        <div id="resultCountLabel" class="font-mono text-slate-600 dark:text-slate-300">
+          표시 중: 44개 항목 · 본부 32대
+        </div>
+      </div>
+    </section>
+
+    <!-- 메인 시각화 영역 + 우측/하단 상세 정보 슬라이드 패널 레이아웃 -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- 시각화 캔버스 (8칼럼 또는 12칼럼) -->
+      <div id="canvasColumn" class="xl:col-span-8 space-y-6">
+
+        <!-- 1. 나무가지형(계층 트리 맵) 뷰 -->
+        <section id="treeViewContainer" class="rounded-2xl bg-white/90 dark:bg-[#0D1829]/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 p-4 sm:p-6 shadow-glass dark:shadow-glass-dark">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">HIERARCHICAL TREE MAP</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">나무가지형 전체 조직도</h2>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">가지를 눌러 펼치거나 접을 수 있습니다</span>
+          </div>
+
+          <!-- 루트 노드: 32대 총동문회 본부 -->
+          <div class="relative">
+            <div
+              id="hqRootCard"
+              onclick="selectHqNode()"
+              class="group relative rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#0B192C] via-[#112542] to-[#0E2F2C] text-white border border-amber-400/35 shadow-lg hover:shadow-glow-gold transition-all cursor-pointer"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                    <i data-lucide="crown" class="w-3 h-3"></i>
+                    중심축 · 제32대 총동문회 본부 (제45회 책자 8~9쪽)
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-2">
+                    <span>제주제일고 총동문회</span>
+                    <span class="text-xs font-normal text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-md">회장 강희석(27)</span>
+                  </h3>
+                  <p class="text-xs text-slate-300/90 leading-relaxed">
+                    직전회장 강지윤(26) · 수석부회장 강석반(28) · 감사 이동은(32), 강성혁(38) · 지역·지부 회장단(7개) · 실무 분과(총무부장 고기범(38) 등)
+                  </p>
+                </div>
+                <div class="flex sm:flex-col items-end justify-between sm:justify-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 group-hover:translate-x-0.5 transition-transform">
+                    <span>본부 상세 보기</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 중앙 세로 연결선 -->
+            <div class="h-6 w-px bg-gradient-to-b from-amber-400/70 to-slate-300 dark:to-slate-700 mx-auto"></div>
+
+            <!-- 6대 연결 가지 리스트 -->
+            <div id="treeBranchesList" class="space-y-4">
+              <!-- JS로 6대 가지 렌더링 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 그물망형(방사형 네트워크 맵) 뷰 -->
+        <section id="networkViewContainer" class="hidden rounded-2xl bg-white/90 dark:bg-[#0D1829]/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 p-4 sm:p-6 shadow-glass dark:shadow-glass-dark">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">RADIAL NETWORK GRAPH</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">그물망형 네트워크 맵</h2>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80">
+                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-amber-500"></i>
+                허브·가지·항목 노드를 클릭하세요
+              </span>
+            </div>
+          </div>
+
+          <!-- 반응형 SVG 그물망 캔버스 -->
+          <div class="relative w-full rounded-2xl bg-slate-50/90 dark:bg-[#07111F]/90 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <svg id="networkSvg" viewBox="0 0 960 680" class="w-full h-auto min-h-[420px] sm:min-h-[540px] select-none">
+              <defs>
+                <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+                </radialGradient>
+                <filter id="nodeShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.16" />
+                </filter>
+              </defs>
+              <g id="networkLinksLayer"></g>
+              <g id="networkNodesLayer"></g>
+            </svg>
+          </div>
+
+          <!-- 선택된 가지의 세부 노드 빠른 탐색 바 -->
+          <div id="networkSubNodesBar" class="mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+            <!-- JS로 선택된 가지 하위 항목 칩 렌더링 -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 우측 상세 정보 패널 (4칼럼) -->
+      <aside id="detailPanelColumn" class="xl:col-span-4 xl:sticky xl:top-24">
+        <div id="detailCard" class="rounded-2xl bg-white/95 dark:bg-[#0D1829]/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 p-5 sm:p-6 shadow-glass dark:shadow-glass-dark transition-all">
+          <!-- JS로 상세 정보 렌더링 -->
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- 하단 스냅샷 및 운영 안내 푸터 -->
+    <footer class="rounded-2xl bg-white/70 dark:bg-[#0B1424]/70 border border-slate-200/70 dark:border-slate-800/70 px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <i data-lucide="info" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0"></i>
+        <span>
+          본 대시보드는 <strong class="text-slate-700 dark:text-slate-200">제45회 일고인 축제의 날 책자 기준(2026 스냅샷)</strong>으로 구성되었으며, 실제 활동 단체 수와 다를 수 있습니다.
+        </span>
+      </div>
+      <button onclick="openInfoDrawer()" class="font-semibold text-[#0B192C] dark:text-amber-300 hover:underline shrink-0 cursor-pointer">
+        보안·연계 원칙 보기 →
+      </button>
+    </footer>
+  </main>
+
+  <!-- 모바일 하단 상세 정보 시트 (xl 미만 화면에서 노드 클릭 시 자동 표시) -->
+  <div id="mobileDetailModal" class="fixed inset-0 z-50 hidden xl:hidden">
+    <div onclick="closeMobileDetail()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+    <div class="fixed inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-white dark:bg-[#0D1829] border-t border-slate-200 dark:border-slate-800 p-5 shadow-2xl animate-fade-in">
+      <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-4"></div>
+      <div id="mobileDetailContent"></div>
+      <button onclick="closeMobileDetail()" class="mt-5 w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
+        닫기
+      </button>
+    </div>
+  </div>
+
+  <!-- 데이터 보안 및 아카이브 기준 모달 -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeInfoDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative z-10 w-full max-w-xl rounded-2xl bg-white dark:bg-[#0D1829] border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </span>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">데이터 보안 · 스냅샷 운영 기준</h3>
+        </div>
+        <button onclick="closeInfoDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
+          <div class="font-bold text-slate-900 dark:text-white mb-1">1. 기준 연도 및 스냅샷 표기</div>
+          <p>모든 항목은 <strong>제45회 일고인 축제의 날 책자 기준(2026 스냅샷)</strong>을 바탕으로 색인되었습니다. 책자 수록 항목 기준이며, 변동 사항은 연 1회 점검 시 순차 반영합니다.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+          <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">2. 개인정보 및 비공개 마스터 분리</div>
+          <p>회원 세부 명단, 개인 휴대전화 연락처 등 민감 정보는 본 시각화 화면에 노출하지 않고, 지정된 관리자만 접근하는 <strong>비공개 마스터 시트</strong>에서 별도 관리합니다.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/20">
+          <div class="font-bold text-amber-700 dark:text-amber-300 mb-1">3. 성격 구분 태그 의미</div>
+          <ul class="list-disc list-inside space-y-1 text-xs">
+            <li><strong>공식 활동 조직:</strong> 독립적 회칙·임원진·모임 체계를 갖추고 활동하는 단체</li>
+            <li><strong>직능·재직 명부:</strong> 직장·기관·직능별 동문 재직 현황 및 네트워크 명부 성격 항목</li>
+            <li><strong>모교 협력 조직:</strong> 학교 및 학부모·운영 체계와 연계된 협력 조직</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="closeInfoDrawer()" class="px-4 py-2 rounded-xl bg-[#0B192C] dark:bg-amber-400 text-amber-300 dark:text-slate-950 text-xs font-bold cursor-pointer">
+          확인했습니다
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 제주제일고 총동문회 네트워크 데이터 (제45회 일고인 축제의 날 책자 기준 · 2026 스냅샷)
+     * 32대 총동문회 본부 + 6대 연결 가지(총 44개 수록 항목)
+     */
+    const HQ_DATA = {
+      id: 'hq-32',
+      title: '제주제일고 총동문회 본부 (제32대)',
+      subtitle: '제45회 일고인 축제의 날 책자 (8~9쪽)',
+      badge: '중심축 · 32대 임원진',
+      yearRef: '제45회 책자 기준 (2026 스냅샷)',
+      typeLabel: '총동문회 중심축',
+      leadership: {
+        formerChair: '강지윤(26)',
+        chair: '강희석(27)',
+        seniorViceChair: '강석반(28)',
+        auditors: ['이동은(32)', '강성혁(38)'],
+      },
+      regionalChairs: [
+        { role: '재경회장', name: '유병규(26)' },
+        { role: '재부산회장', name: '김영은(24)' },
+        { role: '재대전충남회장', name: '정영준(25)' },
+        { role: '재경남회장', name: '강명렬(23)' },
+        { role: '서귀포회장', name: '강필오(23)' },
+        { role: '정맥회장', name: '박충렬(25)' },
+        { role: '추자회장', name: '김준헌(21)' },
+      ],
+      divisions8p: [
+        '총무(총무부장 고기범(38) 포함)',
+        '재정',
+        '조직',
+        '대외협력',
+        '회관건립',
+        '직능',
+        '장학',
+        '환경',
+        '국제',
+      ],
+      divisions9p: [
+        '기획',
+        '홍보',
+        '사업',
+        '지역',
+        '모교지원',
+        '문화',
+        '체육',
+        '뉴미디어',
+        '봉사',
+        '의전',
+        '청년',
+      ],
+      usageHints: [
+        '일맥 소식지: 32대 집행부 비전·주요 사업·분과 활동 소식 및 공식 링크 허브 안내',
+        '공지사항 허브: 총동문회·산하 단톡방 공지에 소식지·유튜브·SNS 고정 주소 게시',
+        '《우리들의 一脈》: 총동문회 역사와 세대·분과 연결 이야기를 담은 기록·영상 아카이브 연계',
+      ],
+    };
+
+    /**
+     * 성격 상수:
+     * - 'active': 공식 활동 조직
+     * - 'roster': 직능·재직 명부
+     * - 'school': 모교 협력 조직
+     */
+    const CATEGORIES = [
+      {
+        id: 'generation',
+        name: '세대별 모임',
+        shortName: '세대별',
+        colorHex: '#6366F1',
+        badgeClass: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
+        dotClass: 'bg-indigo-500',
+        description: '기수·세대 단위로 결집하여 세대 간 교류와 동문 결속을 이끄는 모임',
+        items: [
+          {
+            id: 'gen-1',
+            name: '용맥회',
+            nature: 'active',
+            summary: '세대별 동문 교류 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 세대별 모임 카드 및 최근 행사(사진 3장 + 3줄 요약) 수록',
+              '공지사항 허브: 세대 모임 단톡방에 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 세대별 회고 및 일맥 계승 스토리 우선 인터뷰 대상',
+            ],
+          },
+          {
+            id: 'gen-2',
+            name: '청맥회',
+            nature: 'active',
+            summary: '세대별 동문 교류 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 세대별 광장 및 동문 활동 소식 연계',
+              '공지사항 허브: 공지사항 고정 링크를 통한 디지털 동문회 유입',
+              '《우리들의 一脈》: 세대별 연결 고리 기록 콘텐츠 활용',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'regional',
+        name: '지역별 동문회',
+        shortName: '지역별',
+        colorHex: '#0D9488',
+        badgeClass: 'bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/25',
+        dotClass: 'bg-teal-500',
+        description: '제주 외 지역 및 도내 특정 지역을 거점으로 활동하는 향우·지역 동문회',
+        items: [
+          {
+            id: 'reg-1',
+            name: '정맥회',
+            nature: 'active',
+            summary: '지역 기반 동문 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 지역 동문회 섹션에 모임 소개 및 소식 게재',
+              '공지사항 허브: 지역 단톡방 공지사항에 소식지·유튜브·SNS 주소 고정',
+              '《우리들의 一脈》: 지역 동문들의 모교 사랑 현장 기록 활용',
+            ],
+          },
+          {
+            id: 'reg-2',
+            name: '추자면 일맥 향우회',
+            nature: 'active',
+            summary: '추자 지역 기반 동문 향우회(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 지역·향우 네트워크 코너 소개 및 행사 소식 수록',
+              '공지사항 허브: 향우회 공지 채널에 총동문회 허브 링크 연결',
+              '《우리들의 一脈》: 섬·지역 향우 공동체 스토리 아카이브 연계',
+            ],
+          },
+          {
+            id: 'reg-3',
+            name: '부산 동문회',
+            nature: 'active',
+            summary: '부산권 재외 동문회(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 재외동문회 소식란에 정기 모임 및 근황 반영',
+              '공지사항 허브: 부산 동문회 소통방 공지에 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 영남권 일고인 네트워크 현장 스케치 소재',
+            ],
+          },
+          {
+            id: 'reg-4',
+            name: '대전 동문회',
+            nature: 'active',
+            summary: '대전·충청권 재외 동문회(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 지역별 동문회 명단 및 모임 소식 연계',
+              '공지사항 허브: 지역 모임 공지사항에 허브 주소 고정',
+              '《우리들의 一脈》: 충청권 동문 교류 기록 콘텐츠 확장 대상',
+            ],
+          },
+          {
+            id: 'reg-5',
+            name: '재경 동문회',
+            nature: 'active',
+            summary: '수도권(서울·경기) 재경 동문회(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 주요 재경 동문 행사 및 네트워크 소식 게재',
+              '공지사항 허브: 재경 동문 단톡방 공지에 소식지·유튜브·SNS 링크 연결',
+              '《우리들의 一脈》: 수도권 일고인 결속 및 주요 행사 기록 활용',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'profession',
+        name: '직능별 모임',
+        shortName: '직능별',
+        colorHex: '#2563EB',
+        badgeClass: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25',
+        dotClass: 'bg-blue-500',
+        description: '법조·의료·약학·건설·복지 등 전문 직능 분야별 동문 모임',
+        items: [
+          {
+            id: 'pro-1',
+            name: '일건회',
+            nature: 'active',
+            summary: '직능별 동문 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 직능별 네트워크 탭에 모임 안내 및 소식 연결',
+              '공지사항 허브: 직능 모임 공지에 총동문회 소식지·유튜브·SNS 공유',
+              '《우리들의 一脈》: 전문 직능 분야 동문 활약상 시리즈 연계',
+            ],
+          },
+          {
+            id: 'pro-2',
+            name: '한의사(一韓會)',
+            nature: 'active',
+            summary: '한의학 분야 동문 직능 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 의료·한의 직능 모임 소개 및 공익·동문 활동 소식',
+              '공지사항 허브: 공지사항 고정 링크를 통한 소식지·유튜브 열람 유도',
+              '《우리들의 一脈》: 직능별 모임 인터뷰 및 인물 조명 콘텐츠 활용',
+            ],
+          },
+          {
+            id: 'pro-3',
+            name: '사회복지인',
+            nature: 'active',
+            summary: '사회복지 분야 동문 직능 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 지역사회 나눔·복지 활동 소식과 연계',
+              '공지사항 허브: 직능 소통방 공지에 허브 주소 게시',
+              '《우리들의 一脈》: 따뜻한 동행·나눔 기록 콘텐츠로 활용',
+            ],
+          },
+          {
+            id: 'pro-4',
+            name: '제건회',
+            nature: 'active',
+            summary: '건설·건축 관련 직능 동문 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 직능별 동문 네트워크 카드 노출 및 소식 업데이트',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 공지 공유',
+              '《우리들의 一脈》: 제주 지역 발전과 함께하는 직능인 기록 연계',
+            ],
+          },
+          {
+            id: 'pro-5',
+            name: '약사회',
+            nature: 'active',
+            summary: '약학·약사회 소속 동문 직능 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 직능별 동문회 코너 연동 및 건강·동문 소식 공유',
+              '공지사항 허브: 공지사항에 고정 링크 걸어 상시 접근 지원',
+              '《우리들의 一脈》: 직능별 네트워크 소개 시리즈 소재',
+            ],
+          },
+          {
+            id: 'pro-6',
+            name: '부일회',
+            nature: 'active',
+            summary: '직능별 동문 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 직능별 네트워크 목록 및 활동 소식 연계',
+              '공지사항 허브: 단톡방 공지에 소식지·유튜브·SNS 링크 공유',
+              '《우리들의 一脈》: 동문 직능 모임 역사 기록 아카이브 반영',
+            ],
+          },
+          {
+            id: 'pro-7',
+            name: '법조 일우회',
+            nature: 'active',
+            summary: '법조계 동문 직능 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 법조 직능 모임 소개 및 동문 교류 소식 수록',
+              '공지사항 허브: 공지사항 허브 링크를 통한 소식지 연결',
+              '《우리들의 一脈》: 각계각층 일고인 네트워크 스펙트럼 확장',
+            ],
+          },
+          {
+            id: 'pro-8',
+            name: '의사·치과의사회(일사회)',
+            nature: 'active',
+            summary: '의사·치과의사 동문 직능 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 의료계 동문 모임 소식 및 건강 칼럼·활동 연계',
+              '공지사항 허브: 공지사항에 소식지·유튜브·SNS 주소 고정',
+              '《우리들의 一脈》: 전문직 동문 모임 사례 기록으로 활용',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'workplace',
+        name: '직장·기관별 동문 조직 및 명부',
+        shortName: '직장·기관',
+        colorHex: '#0284C7',
+        badgeClass: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25',
+        dotClass: 'bg-sky-500',
+        description: '행정·공공기관·금융·공기업·교육·언론 등 직장별 동문 조직 및 재직 명부(23개)',
+        items: [
+          {
+            id: 'wrk-1',
+            name: '제주도청(5급 이상)',
+            nature: 'roster',
+            summary: '제주특별자치도청 5급 이상 재직 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 재직 명부 세부는 비공개 보호, 조직 연결 안내 중심으로 활용',
+              '공지사항 허브: 직장 내 동문 소통 창구에 소식지·유튜브·SNS 주소 전달',
+              '《우리들의 一脈》: 공직 사회 내 일고 네트워크 현황 기록(명단 비공개)',
+            ],
+          },
+          {
+            id: 'wrk-2',
+            name: '제주시청(6급 이상)',
+            nature: 'roster',
+            summary: '제주시청 6급 이상 재직 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 개인 명부 비공개 원칙 준수 및 총동문회 연결 안내',
+              '공지사항 허브: 공지사항 허브 링크 공유로 부담 없는 연결 유도',
+              '《우리들의 一脈》: 지방행정 현장 동문 네트워크 스냅샷 기록',
+            ],
+          },
+          {
+            id: 'wrk-3',
+            name: '서귀포시청',
+            nature: 'roster',
+            summary: '서귀포시청 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 서귀포 지역·공직 네트워크 연결 창구로 활용',
+              '공지사항 허브: 소식지·유튜브·SNS 링크 공유',
+              '《우리들의 一脈》: 도내 행정기관 네트워크 축으로 기록',
+            ],
+          },
+          {
+            id: 'wrk-4',
+            name: '교육청',
+            nature: 'roster',
+            summary: '교육청 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 교육계 동문 소식 및 모교 연계 이야기와 접점 마련',
+              '공지사항 허브: 공지사항 고정 주소로 소식지·영상 접근성 제공',
+              '《우리들의 一脈》: 교육 현장 동문 네트워크 기록 연계',
+            ],
+          },
+          {
+            id: 'wrk-5',
+            name: '경찰',
+            nature: 'roster',
+            summary: '경찰 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 세부 명부 비공개, 직장·기관 연결 축으로 관리',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 공공 안전 분야 동문 연결 기록',
+            ],
+          },
+          {
+            id: 'wrk-6',
+            name: '해경',
+            nature: 'roster',
+            summary: '해양경찰 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 직장·기관별 네트워크 항목으로 체계적 색인',
+              '공지사항 허브: 허브 링크 전달로 총동문회 소식 연결',
+              '《우리들의 一脈》: 해양·공직 동문 네트워크 스냅샷 반영',
+            ],
+          },
+          {
+            id: 'wrk-7',
+            name: '소방',
+            nature: 'roster',
+            summary: '소방 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 개인정보 분리 원칙 하에 네트워크 연결 항목 관리',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 현장 안전·공직 동문 기록 연계',
+            ],
+          },
+          {
+            id: 'wrk-8',
+            name: '제주대',
+            nature: 'roster',
+            summary: '제주대학교 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 학술·대학 동문 교류 및 세미나·강연 소식 연계',
+              '공지사항 허브: 공지사항 링크로 소식지·유튜브 연결',
+              '《우리들의 一脈》: 학계·대학 동문 네트워크 기록 활용',
+            ],
+          },
+          {
+            id: 'wrk-9',
+            name: '한라대',
+            nature: 'roster',
+            summary: '제주한라대학교 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 대학·교육 기관 동문 연결 항목으로 관리',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 도내 고등교육 기관 동문 스냅샷 기록',
+            ],
+          },
+          {
+            id: 'wrk-10',
+            name: 'KT',
+            nature: 'roster',
+            summary: 'KT 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 기업·통신 분야 동문 연결 창구로 활용',
+              '공지사항 허브: 공지사항 고정 링크 공유',
+              '《우리들의 一脈》: 직장별 네트워크 확장 대상',
+            ],
+          },
+          {
+            id: 'wrk-11',
+            name: '한전',
+            nature: 'roster',
+            summary: '한국전력공사 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 공기업·에너지 분야 직장 네트워크 항목 관리',
+              '공지사항 허브: 소식지·유튜브·SNS 링크 전달',
+              '《우리들의 一脈》: 직장·기관별 연결 축 기록',
+            ],
+          },
+          {
+            id: 'wrk-12',
+            name: 'JDC',
+            nature: 'roster',
+            summary: '제주국제자유도시개발센터(JDC) 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 공공기관 동문 네트워크 연결 항목으로 관리',
+              '공지사항 허브: 공지사항 허브 주소 공유',
+              '《우리들의 一脈》: 주요 기관 동문 스냅샷 반영',
+            ],
+          },
+          {
+            id: 'wrk-13',
+            name: '농협',
+            nature: 'roster',
+            summary: '농협 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 금융·협동조합 분야 직장 동문 연결 활용',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 도내 금융·기관 네트워크 기록',
+            ],
+          },
+          {
+            id: 'wrk-14',
+            name: '수협',
+            nature: 'roster',
+            summary: '수협 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 수산·금융 분야 직장 동문 연결 항목 관리',
+              '공지사항 허브: 공지사항 링크 공유',
+              '《우리들의 一脈》: 해양·금융 동문 네트워크 스냅샷',
+            ],
+          },
+          {
+            id: 'wrk-15',
+            name: '제주은행',
+            nature: 'roster',
+            summary: '제주은행 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 지역 금융권 직장 동문 연결 창구 활용',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 전달',
+              '《우리들의 一脈》: 금융권 일고인 연결 축 기록',
+            ],
+          },
+          {
+            id: 'wrk-16',
+            name: '새마을금고',
+            nature: 'roster',
+            summary: '새마을금고 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 지역 밀착 금융·기관 네트워크 항목 관리',
+              '공지사항 허브: 공지사항 링크 공유',
+              '《우리들의 一脈》: 직장별 동문 네트워크 스냅샷',
+            ],
+          },
+          {
+            id: 'wrk-17',
+            name: '신협',
+            nature: 'roster',
+            summary: '신협 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 금융·기관 동문 연결 항목으로 관리',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 직장·기관별 연결 축 기록',
+            ],
+          },
+          {
+            id: 'wrk-18',
+            name: '언론사',
+            nature: 'roster',
+            summary: '언론사 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 미디어·홍보 분야 동문 네트워크 접점',
+              '공지사항 허브: 공지사항 허브 링크 공유',
+              '《우리들의 一脈》: 기록·언론·스토리텔링 연계 시 참고',
+            ],
+          },
+          {
+            id: 'wrk-19',
+            name: '국세청',
+            nature: 'roster',
+            summary: '국세청 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 명부 비공개 원칙 하에 직장별 연결 항목 관리',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 전달',
+              '《우리들의 一脈》: 공직·기관 동문 스냅샷 기록',
+            ],
+          },
+          {
+            id: 'wrk-20',
+            name: '우정청',
+            nature: 'roster',
+            summary: '우정청(우체국 등) 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 기관별 네트워크 연결 항목으로 관리',
+              '공지사항 허브: 공지사항 링크 공유',
+              '《우리들의 一脈》: 직장·기관별 동문 기록 반영',
+            ],
+          },
+          {
+            id: 'wrk-21',
+            name: '제주관광공사',
+            nature: 'roster',
+            summary: '제주관광공사 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 관광·공공기관 동문 연결 항목 관리',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 지역 핵심 기관 동문 스냅샷',
+            ],
+          },
+          {
+            id: 'wrk-22',
+            name: '제주에너지공사',
+            nature: 'roster',
+            summary: '제주에너지공사 재직 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 에너지·공공기관 동문 연결 항목 관리',
+              '공지사항 허브: 공지사항 링크 공유',
+              '《우리들의 一脈》: 직장·기관별 네트워크 기록',
+            ],
+          },
+          {
+            id: 'wrk-23',
+            name: '기타 직장·기관 모임',
+            nature: 'roster',
+            summary: '책자 수록 기타 직장·기관 동문 명부·네트워크 항목',
+            hints: [
+              '일맥 소식지: 추가 확인되는 직장 모임과 순차 통합 관리',
+              '공지사항 허브: 소식지·유튜브·SNS 고정 주소 확산 대상',
+              '《우리들의 一脈》: 제45회 책자 기준 스냅샷 항목으로 보존',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'culture-sports',
+        name: '문화·체육 모임',
+        shortName: '문화·체육',
+        colorHex: '#10B981',
+        badgeClass: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+        dotClass: 'bg-emerald-500',
+        description: '음악·축구·야구·골프 등 동문 취미·문화·체육 활동 모임',
+        items: [
+          {
+            id: 'cul-1',
+            name: '음악부(JIB)',
+            nature: 'active',
+            summary: '동문 음악 모임 JIB(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 공연·음악 활동 사진(3장 + 3줄 요약)과 영상 링크 연동',
+              '공지사항 허브: 소식지·유튜브·SNS 공유로 동문 공연 소식 확산',
+              '《우리들의 一脈》: 문화·예술 동문 현장 스케치 및 사운드·영상 기록',
+            ],
+          },
+          {
+            id: 'cul-2',
+            name: '축구부',
+            nature: 'active',
+            summary: '동문 축구 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 친선경기·대회 소식 카드 노출',
+              '공지사항 허브: 단톡방 공지에 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 세대·동문 간 체육 교류 현장 기록',
+            ],
+          },
+          {
+            id: 'cul-3',
+            name: '일맥야구단',
+            nature: 'active',
+            summary: '동문 야구단 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 경기 결과·활동 사진 및 모임 소개 연계',
+              '공지사항 허브: 공지사항 고정 링크를 통한 소식 공유',
+              '《우리들의 一脈》: 역동적인 동문 체육 모임 스토리 활용',
+            ],
+          },
+          {
+            id: 'cul-4',
+            name: '一脈골프회',
+            nature: 'active',
+            summary: '동문 골프 모임(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 정기 라운드·친선 대회 소식 게재',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 공유',
+              '《우리들의 一脈》: 동문 친목 모임 현장 기록 연계',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'school-coop',
+        name: '모교 협력 조직',
+        shortName: '모교협력',
+        colorHex: '#D97706',
+        badgeClass: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25',
+        dotClass: 'bg-amber-500',
+        description: '모교 학교운영 및 학부모 협력 체계와 맞닿은 조직',
+        items: [
+          {
+            id: 'sch-1',
+            name: '학교운영위원회',
+            nature: 'school',
+            summary: '모교 학교운영 관련 협력 조직(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 모교 지원·학교 현안 및 교육 협력 소식 연계',
+              '공지사항 허브: 총동문회 소식지·유튜브·SNS 허브 연결',
+              '《우리들의 一脈》: 모교와 총동문회의 상생·협력 기록',
+            ],
+          },
+          {
+            id: 'sch-2',
+            name: '총학부모회',
+            nature: 'school',
+            summary: '모교 학부모 협력 조직(책자 수록 항목)',
+            hints: [
+              '일맥 소식지: 학교 행사·재학생 지원 및 공동체 소식 공유',
+              '공지사항 허브: 소식지·유튜브·SNS 주소 안내',
+              '《우리들의 一脈》: 모교·학부모·동문 공동체 연계 스토리',
+            ],
+          },
+        ],
+      },
+    ];
+
+    // 성격 메타데이터 헬퍼
+    function getNatureMeta(nature) {
+      switch (nature) {
+        case 'active':
+          return {
+            label: '공식 활동 조직',
+            badge: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+            dot: 'bg-emerald-500',
+          };
+        case 'roster':
+          return {
+            label: '직능·재직 명부',
+            badge: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25',
+            dot: 'bg-sky-500',
+          };
+        case 'school':
+          return {
+            label: '모교 협력 조직',
+            badge: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25',
+            dot: 'bg-amber-500',
+          };
+        default:
+          return {
+            label: '수록 항목',
+            badge: 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/25',
+            dot: 'bg-slate-500',
+          };
+      }
+    }
+
+    // 애플리케이션 상태
+    const state = {
+      view: 'tree', // 'tree' | 'network'
+      selectedCategory: 'all', // 'all' | category.id
+      searchQuery: '',
+      expandedBranches: {
+        generation: true,
+        regional: true,
+        profession: true,
+        workplace: false, // 23개 항목이므로 기본 접힘/필터·검색 시 자동 펼침
+        'culture-sports': true,
+        'school-coop': true,
+      },
+      selectedNode: {
+        kind: 'hq', // 'hq' | 'category' | 'item'
+        categoryId: null,
+        itemId: null,
+      },
+      activeNetworkBranchId: 'generation',
+    };
+
+    // 테마 초기화 및 전환
+    function initTheme() {
+      const saved = localStorage.getItem('jje-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('jje-theme', isDark ? 'dark' : 'light');
+      if (state.view === 'network') {
+        renderNetworkGraph();
+      }
+      lucide.createIcons();
+    }
+
+    // 뷰 전환
+    function switchView(viewName) {
+      state.view = viewName;
+
+      const treeContainer = document.getElementById('treeViewContainer');
+      const netContainer = document.getElementById('networkViewContainer');
+      const treeControls = document.getElementById('treeControls');
+
+      const btnTree = document.getElementById('btnViewTree');
+      const btnNet = document.getElementById('btnViewNetwork');
+      const btnTreeMob = document.getElementById('btnViewTreeMobile');
+      const btnNetMob = document.getElementById('btnViewNetworkMobile');
+
+      if (viewName === 'tree') {
+        treeContainer.classList.remove('hidden');
+        netContainer.classList.add('hidden');
+        treeControls.classList.remove('hidden');
+
+        btnTree.className = 'view-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-[#132238] text-[#0B192C] dark:text-amber-300 shadow-sm';
+        btnNet.className = 'view-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+
+        btnTreeMob.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold transition bg-[#0B192C] text-amber-300 dark:bg-amber-400 dark:text-slate-950';
+        btnNetMob.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+      } else {
+        treeContainer.classList.add('hidden');
+        netContainer.classList.remove('hidden');
+        treeControls.classList.add('hidden');
+
+        btnNet.className = 'view-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-[#132238] text-[#0B192C] dark:text-amber-300 shadow-sm';
+        btnTree.className = 'view-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+
+        btnNetMob.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold transition bg-[#0B192C] text-amber-300 dark:bg-amber-400 dark:text-slate-950';
+        btnTreeMob.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+
+        renderNetworkGraph();
+      }
+      lucide.createIcons();
+    }
+
+    // 검색 및 필터 처리
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+
+      // 검색어가 있을 때 매칭되는 가지는 자동으로 펼침
+      if (state.searchQuery.length > 0) {
+        CATEGORIES.forEach((cat) => {
+          const hasMatch = cat.items.some((it) => matchesSearch(it, cat));
+          if (hasMatch) {
+            state.expandedBranches[cat.id] = true;
+          }
+        });
+      }
+      updateResetButtonVisibility();
+      renderAll();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearch('');
+    }
+
+    function selectCategoryFilter(catId) {
+      state.selectedCategory = catId;
+      if (catId !== 'all') {
+        state.expandedBranches[catId] = true;
+        state.activeNetworkBranchId = catId;
+        const foundCat = CATEGORIES.find((c) => c.id === catId);
+        if (foundCat) {
+          state.selectedNode = { kind: 'category', categoryId: foundCat.id, itemId: null };
+        }
+      }
+      updateResetButtonVisibility();
+      renderAll();
+    }
+
+    function resetFilters() {
+      state.selectedCategory = 'all';
+      state.searchQuery = '';
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      updateResetButtonVisibility();
+      renderAll();
+    }
+
+    function updateResetButtonVisibility() {
+      const btn = document.getElementById('resetFilterBtn');
+      const isFiltered = state.selectedCategory !== 'all' || state.searchQuery.length > 0;
+      btn.classList.toggle('hidden', !isFiltered);
+    }
+
+    function matchesSearch(item, category) {
+      if (!state.searchQuery) return true;
+      const q = state.searchQuery;
+      const natureText = getNatureMeta(item.nature).label.toLowerCase();
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.summary.toLowerCase().includes(q) ||
+        category.name.toLowerCase().includes(q) ||
+        natureText.includes(q)
+      );
+    }
+
+    function getFilteredCategories() {
+      return CATEGORIES
+        .filter((cat) => state.selectedCategory === 'all' || cat.id === state.selectedCategory)
+        .map((cat) => {
+          const filteredItems = cat.items.filter((item) => matchesSearch(item, cat));
+          return { ...cat, filteredItems };
+        })
+        .filter((cat) => {
+          // 카테고리 필터 선택 시 항목이 없더라도 해당 카테고리는 보여줌, 검색 시에는 매칭 항목이 있거나 카테고리명이 매칭될 때 표시
+          if (state.searchQuery) {
+            return cat.filteredItems.length > 0 || cat.name.toLowerCase().includes(state.searchQuery);
+          }
+          return true;
+        });
+    }
+
+    // 가지 펼치기/접기
+    function toggleBranchExpand(catId, event) {
+      if (event) event.stopPropagation();
+      state.expandedBranches[catId] = !state.expandedBranches[catId];
+      renderTreeView();
+    }
+
+    function setAllBranches(expand) {
+      CATEGORIES.forEach((cat) => {
+        state.expandedBranches[cat.id] = expand;
+      });
+      renderTreeView();
+    }
+
+    // 노드 선택 핸들러
+    function selectHqNode() {
+      state.selectedNode = { kind: 'hq', categoryId: null, itemId: null };
+      renderDetailPanel();
+      openMobileDetailIfNeeded();
+    }
+
+    function selectCategoryNode(catId) {
+      state.selectedNode = { kind: 'category', categoryId: catId, itemId: null };
+      state.activeNetworkBranchId = catId;
+      renderDetailPanel();
+      if (state.view === 'network') renderNetworkGraph();
+      openMobileDetailIfNeeded();
+    }
+
+    function selectItemNode(catId, itemId) {
+      state.selectedNode = { kind: 'item', categoryId: catId, itemId };
+      state.activeNetworkBranchId = catId;
+      renderDetailPanel();
+      if (state.view === 'tree') renderTreeView();
+      if (state.view === 'network') renderNetworkGraph();
+      openMobileDetailIfNeeded();
+    }
+
+    // 모바일 상세 모달 제어
+    function openMobileDetailIfNeeded() {
+      if (window.innerWidth < 1280) {
+        const modal = document.getElementById('mobileDetailModal');
+        const content = document.getElementById('mobileDetailContent');
+        content.innerHTML = buildDetailHtml();
+        modal.classList.remove('hidden');
+        lucide.createIcons();
+      }
+    }
+
+    function closeMobileDetail() {
+      document.getElementById('mobileDetailModal').classList.add('hidden');
+    }
+
+    function openInfoDrawer() {
+      const m = document.getElementById('infoModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeInfoDrawer() {
+      const m = document.getElementById('infoModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // 카테고리 필터 칩 렌더링
+    function renderCategoryChips() {
+      const container = document.getElementById('categoryChips');
+      const totalCount = CATEGORIES.reduce((acc, c) => acc + c.items.length, 0);
+
+      const allActive = state.selectedCategory === 'all';
+      let html = `
+        <button
+          onclick="selectCategoryFilter('all')"
+          class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer border ${
+            allActive
+              ? 'bg-[#0B192C] text-amber-300 border-[#0B192C] dark:bg-amber-400 dark:text-slate-950 dark:border-amber-400 shadow-xs'
+              : 'bg-slate-50 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+          }"
+        >
+          <span>전체</span>
+          <span class="px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
+            allActive ? 'bg-white/15 text-amber-200 dark:bg-slate-950/15 dark:text-slate-950' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+          }">${totalCount}</span>
+        </button>
+      `;
+
+      CATEGORIES.forEach((cat) => {
+        const active = state.selectedCategory === cat.id;
+        html += `
+          <button
+            onclick="selectCategoryFilter('${cat.id}')"
+            class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer border ${
+              active
+                ? 'bg-[#0B192C] text-amber-300 border-[#0B192C] dark:bg-amber-400 dark:text-slate-950 dark:border-amber-400 shadow-xs'
+                : 'bg-slate-50 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+            }"
+          >
+            <span class="w-2 h-2 rounded-full ${cat.dotClass}"></span>
+            <span>${cat.shortName}</span>
+            <span class="px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
+              active ? 'bg-white/15 text-amber-200 dark:bg-slate-950/15 dark:text-slate-950' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+            }">${cat.items.length}</span>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // 나무가지형 트리 렌더링
+    function renderTreeView() {
+      const container = document.getElementById('treeBranchesList');
+      const filteredCats = getFilteredCategories();
+
+      let matchedTotal = 0;
+      filteredCats.forEach((c) => (matchedTotal += c.filteredItems.length));
+      document.getElementById('resultCountLabel').textContent = `표시 중: ${matchedTotal}개 항목 · 본부 32대`;
+
+      if (filteredCats.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">검색 조건에 맞는 조직 항목이 없습니다.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">다른 키워드로 검색하거나 필터 초기화를 눌러보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredCats
+        .map((cat) => {
+          const isOpen = !!state.expandedBranches[cat.id];
+          const isCatSelected = state.selectedNode.kind === 'category' && state.selectedNode.categoryId === cat.id;
+
+          const itemsHtml = cat.filteredItems
+            .map((item) => {
+              const meta = getNatureMeta(item.nature);
+              const isSelected = state.selectedNode.kind === 'item' && state.selectedNode.itemId === item.id;
+              return `
+                <button
+                  onclick="selectItemNode('${cat.id}', '${item.id}')"
+                  class="w-full text-left flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border transition cursor-pointer ${
+                    isSelected
+                      ? 'bg-amber-500/10 dark:bg-amber-400/15 border-amber-500/50 text-slate-900 dark:text-white shadow-2xs'
+                      : 'bg-slate-50/80 dark:bg-slate-900/70 hover:bg-white dark:hover:bg-slate-800/90 border-slate-200/70 dark:border-slate-800 text-slate-800 dark:text-slate-200'
+                  }"
+                >
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2 h-2 rounded-full shrink-0 ${meta.dot}"></span>
+                    <span class="text-xs sm:text-sm font-semibold truncate">${item.name}</span>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${meta.badge}">
+                    ${meta.label}
+                  </span>
+                </button>
+              `;
+            })
+            .join('');
+
+          return `
+            <div class="rounded-2xl border transition-all ${
+              isCatSelected
+                ? 'border-amber-500/50 bg-white dark:bg-[#101D33] shadow-sm'
+                : 'border-slate-200/80 dark:border-slate-800 bg-white/75 dark:bg-[#0B1526]/75'
+            }">
+              <!-- 가지 헤더 -->
+              <div class="flex items-center justify-between gap-2 p-3.5 sm:px-4 sm:py-3.5">
+                <button
+                  onclick="selectCategoryNode('${cat.id}')"
+                  class="flex items-center gap-3 text-left min-w-0 flex-1 cursor-pointer group"
+                >
+                  <span class="w-3 h-3 rounded-full shrink-0 ring-4 ring-slate-100 dark:ring-slate-800/80" style="background-color: ${cat.colorHex}"></span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-300 transition">
+                        ${cat.name}
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold border ${cat.badgeClass}">
+                        ${cat.filteredItems.length}/${cat.items.length}개
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                      ${cat.description}
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  onclick="toggleBranchExpand('${cat.id}', event)"
+                  aria-label="${cat.name} 펼치기/접기"
+                  class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shrink-0"
+                >
+                  <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- 가지 하위 항목 그리드 -->
+              <div class="branch-collapse ${isOpen ? 'open' : ''}">
+                <div class="branch-inner">
+                  <div class="px-3.5 sm:px-4 pb-4 pt-1 border-t border-slate-100 dark:border-slate-800/70">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2.5">
+                      ${itemsHtml}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    // 그물망형(방사형 네트워크 맵) SVG 렌더링
+    function renderNetworkGraph() {
+      const linksLayer = document.getElementById('networkLinksLayer');
+      const nodesLayer = document.getElementById('networkNodesLayer');
+      const subNodesBar = document.getElementById('networkSubNodesBar');
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const cx = 480;
+      const cy = 340;
+      const ring1Radius = 155;
+      const ring2Radius = 275;
+
+      const filteredCats = getFilteredCategories();
+      const allCats = CATEGORIES;
+
+      // 6개 대분류 각도 배치
+      const catPositions = {};
+      allCats.forEach((cat, idx) => {
+        const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / allCats.length;
+        catPositions[cat.id] = {
+          x: cx + ring1Radius * Math.cos(angle),
+          y: cy + ring1Radius * Math.sin(angle),
+          angle,
+          cat,
+        };
+      });
+
+      let linksSvg = `
+        <circle cx="${cx}" cy="${cy}" r="120" fill="url(#centerGlow)" pointer-events="none" />
+        <circle cx="${cx}" cy="${cy}" r="${ring1Radius}" fill="none" stroke="${isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.08)'}" stroke-dasharray="4 6" />
+      `;
+      let nodesSvg = '';
+
+      // 중심축 -> 6대 가지 연결선
+      allCats.forEach((cat) => {
+        const pos = catPositions[cat.id];
+        const isMatched = filteredCats.some((fc) => fc.id === cat.id);
+        const isActiveBranch = state.activeNetworkBranchId === cat.id;
+
+        linksSvg += `
+          <line
+            x1="${cx}" y1="${cy}" x2="${pos.x}" y2="${pos.y}"
+            class="net-line"
+            stroke="${isActiveBranch ? cat.colorHex : isDark ? '#334155' : '#CBD5E1'}"
+            stroke-width="${isActiveBranch ? 3 : 1.75}"
+            stroke-opacity="${isMatched ? (isActiveBranch ? 0.95 : 0.65) : 0.15}"
+          />
+        `;
+      });
+
+      // 선택된 가지(또는 검색 매칭 항목)의 하위 위성 노드 배치
+      const activeBranchObj =
+        filteredCats.find((c) => c.id === state.activeNetworkBranchId) ||
+        filteredCats[0] ||
+        null;
+
+      if (activeBranchObj && activeBranchObj.filteredItems.length > 0) {
+        const basePos = catPositions[activeBranchObj.id];
+        const items = activeBranchObj.filteredItems;
+        const spread = Math.min(Math.PI * 0.72, Math.max(Math.PI * 0.22, items.length * 0.11));
+        const startAngle = basePos.angle - spread / 2;
+
+        items.forEach((item, i) => {
+          const theta = items.length === 1 ? basePos.angle : startAngle + (i * spread) / (items.length - 1);
+          const ix = Math.max(70, Math.min(890, cx + ring2Radius * Math.cos(theta)));
+          const iy = Math.max(45, Math.min(635, cy + ring2Radius * Math.sin(theta)));
+          const isItemSelected = state.selectedNode.kind === 'item' && state.selectedNode.itemId === item.id;
+
+          linksSvg += `
+            <line
+              x1="${basePos.x}" y1="${basePos.y}" x2="${ix}" y2="${iy}"
+              class="net-line"
+              stroke="${activeBranchObj.colorHex}"
+              stroke-width="${isItemSelected ? 2.4 : 1.25}"
+              stroke-opacity="${isItemSelected ? 0.95 : 0.45}"
+              stroke-dasharray="${item.nature === 'roster' ? '3 3' : 'none'}"
+            />
+          `;
+
+          nodesSvg += `
+            <g class="net-node" onclick="selectItemNode('${activeBranchObj.id}', '${item.id}')">
+              <circle
+                cx="${ix}" cy="${iy}" r="${isItemSelected ? 9 : 6.5}"
+                fill="${isItemSelected ? '#F59E0B' : isDark ? '#0F172A' : '#FFFFFF'}"
+                stroke="${activeBranchObj.colorHex}"
+                stroke-width="${isItemSelected ? 3 : 2}"
+              />
+              <text
+                x="${ix}" y="${iy - 12}"
+                text-anchor="middle"
+                font-size="11"
+                font-weight="${isItemSelected ? '700' : '500'}"
+                fill="${isDark ? '#E2E8F0' : '#1E293B'}"
+              >${item.name.length > 12 ? item.name.slice(0, 12) + '…' : item.name}</text>
+            </g>
+          `;
+        });
+      }
+
+      // 6대 가지 노드 렌더링
+      allCats.forEach((cat) => {
+        const pos = catPositions[cat.id];
+        const isMatched = filteredCats.some((fc) => fc.id === cat.id);
+        const isSelected = state.activeNetworkBranchId === cat.id;
+
+        nodesSvg += `
+          <g
+            class="net-node"
+            opacity="${isMatched ? 1 : 0.25}"
+            filter="url(#nodeShadow)"
+            onclick="selectCategoryNode('${cat.id}')"
+          >
+            <rect
+              x="${pos.x - 56}" y="${pos.y - 22}" width="112" height="44" rx="14"
+              fill="${isSelected ? cat.colorHex : isDark ? '#111E33' : '#FFFFFF'}"
+              stroke="${cat.colorHex}"
+              stroke-width="${isSelected ? 2.5 : 1.5}"
+            />
+            <text
+              x="${pos.x}" y="${pos.y - 2}"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="700"
+              fill="${isSelected ? '#FFFFFF' : isDark ? '#F8FAFC' : '#0F172A'}"
+            >${cat.shortName}</text>
+            <text
+              x="${pos.x}" y="${pos.y + 13}"
+              text-anchor="middle"
+              font-size="10"
+              font-weight="600"
+              fill="${isSelected ? 'rgba(255,255,255,0.9)' : cat.colorHex}"
+            >${cat.items.length}개 항목</text>
+          </g>
+        `;
+      });
+
+      // 중앙 허브 노드: 32대 총동문회 본부
+      const isHqSelected = state.selectedNode.kind === 'hq';
+      nodesSvg += `
+        <g class="net-node" filter="url(#nodeShadow)" onclick="selectHqNode()">
+          <circle
+            cx="${cx}" cy="${cy}" r="54"
+            fill="${isDark ? '#0B192C' : '#0B192C'}"
+            stroke="${isHqSelected ? '#FBBF24' : '#D4AF37'}"
+            stroke-width="${isHqSelected ? 3.5 : 2.5}"
+          />
+          <text x="${cx}" y="${cy - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#FCD34D">32대 본부</text>
+          <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">제주제일고</text>
+          <text x="${cx}" y="${cy + 21}" text-anchor="middle" font-size="10" font-weight="500" fill="#CBD5E1">총 44개 항목</text>
+        </g>
+      `;
+
+      linksLayer.innerHTML = linksSvg;
+      nodesLayer.innerHTML = nodesSvg;
+
+      // 하단 하위 노드 빠른 선택 칩 렌더링
+      if (activeBranchObj) {
+        subNodesBar.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${activeBranchObj.colorHex}"></span>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">${activeBranchObj.name} 하위 항목 (${activeBranchObj.filteredItems.length}개)</span>
+            </div>
+            <span class="text-[11px] text-slate-400">클릭 시 상세 정보 표시</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${activeBranchObj.filteredItems
+              .map((it) => {
+                const active = state.selectedNode.kind === 'item' && state.selectedNode.itemId === it.id;
+                return `
+                  <button
+                    onclick="selectItemNode('${activeBranchObj.id}', '${it.id}')"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                      active
+                        ? 'bg-amber-400/20 border-amber-500 text-slate-900 dark:text-amber-200 font-semibold'
+                        : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-amber-500/40'
+                    }"
+                  >
+                    ${it.name}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      } else {
+        subNodesBar.innerHTML = '';
+      }
+    }
+
+    // 상세 패널 HTML 생성
+    function buildDetailHtml() {
+      const { kind, categoryId, itemId } = state.selectedNode;
+
+      // 1. 32대 총동문회 본부 상세
+      if (kind === 'hq') {
+        const regChips = HQ_DATA.regionalChairs
+          .map(
+            (r) => `
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-xs">
+                <span class="text-slate-500 dark:text-slate-400">${r.role}</span>
+                <span class="font-bold text-slate-800 dark:text-slate-100 ml-1">${r.name}</span>
+              </div>
+            `
+          )
+          .join('');
+
+        return `
+          <div class="space-y-5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                  <i data-lucide="crown" class="w-3 h-3"></i>
+                  ${HQ_DATA.badge}
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">${HQ_DATA.yearRef}</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                ${HQ_DATA.title}
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${HQ_DATA.subtitle}</p>
+            </div>
+
+            <!-- 회장단 및 감사 -->
+            <div class="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 space-y-2">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span>회장단 및 감사</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2 rounded-lg bg-white dark:bg-[#0D1829] border border-slate-200/60 dark:border-slate-800">
+                  <span class="text-slate-400 block text-[11px]">회장</span>
+                  <span class="font-bold text-slate-900 dark:text-amber-300">${HQ_DATA.leadership.chair}</span>
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-[#0D1829] border border-slate-200/60 dark:border-slate-800">
+                  <span class="text-slate-400 block text-[11px]">수석부회장</span>
+                  <span class="font-bold text-slate-900 dark:text-white">${HQ_DATA.leadership.seniorViceChair}</span>
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-[#0D1829] border border-slate-200/60 dark:border-slate-800">
+                  <span class="text-slate-400 block text-[11px]">직전회장</span>
+                  <span class="font-semibold text-slate-800 dark:text-slate-200">${HQ_DATA.leadership.formerChair}</span>
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-[#0D1829] border border-slate-200/60 dark:border-slate-800">
+                  <span class="text-slate-400 block text-[11px]">감사</span>
+                  <span class="font-semibold text-slate-800 dark:text-slate-200">${HQ_DATA.leadership.auditors.join(', ')}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 지역·지부 회장단 -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-500"></i>
+                <span>지역·지부 회장단 (9쪽 상단)</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                ${regChips}
+              </div>
+            </div>
+
+            <!-- 주요 실무 분과 -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-3.5 h-3.5 text-indigo-500"></i>
+                <span>주요 실무 분과 (8~9쪽)</span>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800">
+                  <span class="font-semibold text-slate-700 dark:text-slate-200 block mb-1">8쪽 분과:</span>
+                  <span class="text-slate-600 dark:text-slate-400 leading-relaxed">${HQ_DATA.divisions8p.join(' · ')}</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800">
+                  <span class="font-semibold text-slate-700 dark:text-slate-200 block mb-1">9쪽 분과:</span>
+                  <span class="text-slate-600 dark:text-slate-400 leading-relaxed">${HQ_DATA.divisions9p.join(' · ')}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 활용 힌트 -->
+            <div class="p-3.5 rounded-xl bg-amber-500/5 dark:bg-amber-400/10 border border-amber-500/25 space-y-2">
+              <div class="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>콘텐츠·허브 활용 힌트</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                ${HQ_DATA.usageHints.map((h) => `<li class="flex items-start gap-1.5"><span class="text-amber-500 font-bold">•</span><span>${h}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. 카테고리(대분류 가지) 상세
+      if (kind === 'category') {
+        const cat = CATEGORIES.find((c) => c.id === categoryId) || CATEGORIES[0];
+        const natureBreakdown = {
+          active: cat.items.filter((i) => i.nature === 'active').length,
+          roster: cat.items.filter((i) => i.nature === 'roster').length,
+          school: cat.items.filter((i) => i.nature === 'school').length,
+        };
+
+        return `
+          <div class="space-y-5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${cat.badgeClass}">
+                  <span class="w-2 h-2 rounded-full ${cat.dotClass}"></span>
+                  ${cat.name}
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">제45회 책자 기준 (2026 스냅샷)</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${cat.name} (${cat.items.length}개)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${cat.description}</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <div class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">공식 활동</div>
+                <div class="text-sm font-extrabold font-mono text-emerald-800 dark:text-emerald-200 mt-0.5">${natureBreakdown.active}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/20">
+                <div class="text-[10px] font-semibold text-sky-700 dark:text-sky-300">직능·재직 명부</div>
+                <div class="text-sm font-extrabold font-mono text-sky-800 dark:text-sky-200 mt-0.5">${natureBreakdown.roster}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                <div class="text-[10px] font-semibold text-amber-700 dark:text-amber-300">모교 협력</div>
+                <div class="text-sm font-extrabold font-mono text-amber-800 dark:text-amber-200 mt-0.5">${natureBreakdown.school}</div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200">수록 항목 목록</div>
+              <div class="max-h-60 overflow-y-auto pr-1 space-y-1.5">
+                ${cat.items
+                  .map((it) => {
+                    const m = getNatureMeta(it.nature);
+                    return `
+                      <button
+                        onclick="selectItemNode('${cat.id}', '${it.id}')"
+                        class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/75 hover:bg-amber-500/10 border border-slate-200/70 dark:border-slate-800 text-left transition cursor-pointer"
+                      >
+                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">${it.name}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold border shrink-0 ${m.badge}">${m.label}</span>
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+              <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-emerald-500"></i>
+                <span>연계 방향</span>
+              </div>
+              <p>공지사항에 <strong>소식지·유튜브·SNS 고정 주소</strong>를 두고, 확인된 모임부터 사진 3장 + 3줄 요약 형태로 소식지에 차근차근 연결합니다.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. 개별 항목 상세
+      const cat = CATEGORIES.find((c) => c.id === categoryId) || CATEGORIES[0];
+      const item = cat.items.find((i) => i.id === itemId) || cat.items[0];
+      const meta = getNatureMeta(item.nature);
+
+      return `
+        <div class="space-y-5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${cat.badgeClass}">
+                ${cat.name}
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${meta.badge}">
+                <span class="w-1.5 h-1.5 rounded-full ${meta.dot}"></span>
+                ${meta.label}
+              </span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">${item.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.summary}</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800/70 text-xs">
+            <div class="p-3 flex items-center justify-between gap-2">
+              <span class="text-slate-500 dark:text-slate-400 font-medium">분류</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">${cat.name}</span>
+            </div>
+            <div class="p-3 flex items-center justify-between gap-2">
+              <span class="text-slate-500 dark:text-slate-400 font-medium">기준연도</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-100">제45회 책자 기준 (2026 스냅샷)</span>
+            </div>
+            <div class="p-3 flex items-center justify-between gap-2">
+              <span class="text-slate-500 dark:text-slate-400 font-medium">성격</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">${meta.label}</span>
+            </div>
+            <div class="p-3 flex items-center justify-between gap-2">
+              <span class="text-slate-500 dark:text-slate-400 font-medium">개인정보·명부</span>
+              <span class="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
+                <i data-lucide="lock" class="w-3 h-3"></i>
+                비공개 마스터 분리
+              </span>
+            </div>
+          </div>
+
+          <!-- 활용 힌트 -->
+          <div class="p-4 rounded-xl bg-gradient-to-br from-amber-500/10 via-transparent to-emerald-500/10 border border-amber-500/25 space-y-2.5">
+            <div class="text-xs font-bold text-slate-900 dark:text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+              <span>활용 힌트 (소식지 · 허브 · 《우리들의 一脈》)</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              ${item.hints
+                .map(
+                  (h) => `
+                    <li class="flex items-start gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                      <span>${h}</span>
+                    </li>
+                  `
+                )
+                .join('')}
+            </ul>
+          </div>
+
+          <button
+            onclick="selectHqNode()"
+            class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
+          >
+            <i data-lucide="arrow-up-circle" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
+            <span>32대 총동문회 본부 보기</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderDetailPanel() {
+      const panel = document.getElementById('detailCard');
+      panel.innerHTML = buildDetailHtml();
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      renderCategoryChips();
+      renderTreeView();
+      if (state.view === 'network') {
+        renderNetworkGraph();
+      }
+      renderDetailPanel();
+    }
+
+    // 앱 초기화
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderAll();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
